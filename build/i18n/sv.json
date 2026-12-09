@@ -45,7 +45,9 @@
     "ext_install": "Lägg till tillägget",
     "ext_or": "eller",
     "ext_hint": "Upptäcker Utiq på webbplatserna du besöker, direkt i webbläsaren.",
-    "ext_install_title": "Installera tillägget Utiq Detector"
+    "ext_install_title": "Installera tillägget Utiq Detector",
+    "tip_label": "Stöd mig på Tipeee",
+    "tip_ext": "Gratis tillägg utan spårning. Stöd utvecklingen på"
   },
   "faq": [
     [

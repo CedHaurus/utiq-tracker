@@ -231,3 +231,11 @@ select:hover{background-color:var(--cream)}
   .card-desc{overflow-wrap:anywhere}
   .page{padding-top:22px;padding-bottom:6px}
 }
+/* Tipeee (09/12/2026) */
+.nav a.nav-tip{display:inline-flex;align-items:center;height:38px;padding:0 12px;background:#d64758;border:2px solid var(--ink);border-radius:var(--radius);box-shadow:2px 2px 0 var(--ink)}
+.nav a.nav-tip:hover{background:#b8384a;border-color:var(--ink)}
+.nav-tip img{display:block;height:18px;width:auto;margin-top:2px}
+.ext-tip{flex:1 1 100%;margin:10px 0 0;font-family:var(--mono);font-size:12.5px;color:var(--ink-soft)}
+.ext-tip a{font-weight:700;color:#d64758}
+.foot .links .foot-tip{font-weight:700;color:#d64758}
+@media(max-width:760px){.nav a.nav-tip{height:32px;padding:0 9px}.nav-tip img{height:15px}}

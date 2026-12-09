@@ -222,6 +222,16 @@ def lang_menu(active, lang):
             f'<div class="langmenu-list">{items}</div></details>')
 
 
+TIPEEE = "https://fr.tipeee.com/christophe-boutry"
+
+
+def tip_line(t):
+    """Ligne de soutien Tipeee, sous les boutons d'installation de l'extension."""
+    u = t["ui"]
+    return (f'<p class="ext-tip">{html.escape(u["tip_ext"])} '
+            f'<a href="{TIPEEE}" target="_blank" rel="noopener">Tipeee</a></p>')
+
+
 def header(t, lang, active):
     u = t["ui"]
     b = base(lang)
@@ -241,6 +251,7 @@ def header(t, lang, active):
 <a class="brand" href="{b}/"><span class="logo-mark"><span>U</span></span>
 <span class="brand-name">Utiq <b>Tracker</b></span></a>
 <nav class="nav">{nav}
+<a class="nav-tip" href="{TIPEEE}" target="_blank" rel="noopener" aria-label="{html.escape(u['tip_label'])}" title="{html.escape(u['tip_label'])}"><img src="/assets/tipeee.svg" alt="Tipeee" width="53" height="20"></a>
 <a class="nav-gh" href="{SOCIAL['repo']}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">{GH_SVG}</a>
 {lang_menu(active, lang)}</nav></div></header>"""
 
@@ -257,6 +268,8 @@ def footer(t, lang):
 <a href="{page_url('privacy', lang)}">{u['footer_privacy']}</a>
 <span>·</span>
 <span>{u['footer_by']} <a href="{SOCIAL['site']}" target="_blank" rel="noopener">Christophe Boutry</a></span>
+<span>·</span>
+<a class="foot-tip" href="{TIPEEE}" target="_blank" rel="noopener">{html.escape(u['tip_label'])}</a>
 </div>
 <div class="social">
 <a href="{SOCIAL['x']}" target="_blank" rel="noopener" aria-label="X">{x_svg}</a>
@@ -360,7 +373,7 @@ def render_index(t, lang, recs, country_opts, cat_opts, redirect_js):
 <h1 class="hero-title">Utiq <span>Tracker</span></h1>
 <p class="tagline">{html.escape(t['tagline'])} <span class="slogan-inline">{html.escape(t['slogan'])}</span></p>
 <div class="intro">{t['intro_html']} <a href="{page_url('about', lang)}">{html.escape(u['learn_more'])} →</a></div>
-<div class="hero-ext">{ext_cta(t, "hero")}<span class="ext-hint">{html.escape(u['ext_hint'])}</span></div>
+<div class="hero-ext">{ext_cta(t, "hero")}<span class="ext-hint">{html.escape(u['ext_hint'])}</span>{tip_line(t)}</div>
 </div></section>
 
 <section class="toolbar"><div class="wrap tb">
@@ -491,6 +504,7 @@ def render_privacy(t, lang):
 <p class="ext-install-title">{html.escape(u['ext_install_title'])}</p>
 {ext_cta(t, "box")}
 <span class="ext-hint">{html.escape(u['ext_hint'])}</span>
+{tip_line(t)}
 </div>
 {subst(t['privacy_ext']['html'], lang)}
 <p><a href="{page_url('list', lang)}">{html.escape(u['back_home'])}</a></p>
@@ -752,6 +766,7 @@ def main():
     print("· assets")
     shutil.copy(os.path.join(STATIC, "style.css"), os.path.join(PUB, "assets", "style.css"))
     shutil.copy(os.path.join(STATIC, "app.js"), os.path.join(PUB, "assets", "app.js"))
+    shutil.copy(os.path.join(STATIC, "tipeee.svg"), os.path.join(PUB, "assets", "tipeee.svg"))
     for r in recs:
         if r["_fav"]:
             shutil.copy(os.path.join(CACHE, safe(r["domain"]) + ".png"),

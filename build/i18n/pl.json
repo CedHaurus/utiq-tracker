@@ -45,7 +45,9 @@
     "ext_install": "Dodaj rozszerzenie",
     "ext_or": "lub",
     "ext_hint": "Wykrywa Utiq na odwiedzanych stronach, bezpośrednio w przeglądarce.",
-    "ext_install_title": "Zainstaluj rozszerzenie Utiq Detector"
+    "ext_install_title": "Zainstaluj rozszerzenie Utiq Detector",
+    "tip_label": "Wesprzyj mnie na Tipeee",
+    "tip_ext": "Darmowe rozszerzenie, bez śledzenia. Wesprzyj jego rozwój na"
   },
   "faq": [
     [
